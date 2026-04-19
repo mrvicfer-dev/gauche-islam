@@ -1,0 +1,303 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .container { padding: 2rem 1.5rem; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 2.5rem; max-width: 600px; }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 120px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--color-border-secondary);
+  }
+
+  .event { display: flex; gap: 0; margin-bottom: 1.5rem; position: relative; }
+
+  .event-date {
+    width: 110px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 16px;
+    padding-top: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    line-height: 1.3;
+  }
+
+  .dot-wrap {
+    position: relative;
+    width: 22px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 18px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--color-background-primary);
+    position: relative;
+    z-index: 1;
+  }
+
+  .dot.red    { background: #E24B4A; }
+  .dot.amber  { background: #BA7517; }
+  .dot.coral  { background: #D85A30; }
+  .dot.purple { background: #534AB7; }
+  .dot.gray   { background: #888780; }
+
+  .card {
+    flex: 1;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-background-primary);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    margin-left: 14px;
+  }
+  .card:hover { border-color: var(--color-border-secondary); }
+  .card.open  { border-color: var(--color-border-primary); }
+
+  .card-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-left { flex: 1; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  .tag.red    { background: #FCEBEB; color: #A32D2D; }
+  .tag.amber  { background: #FAEEDA; color: #854F0B; }
+  .tag.coral  { background: #FAECE7; color: #993C1D; }
+  .tag.purple { background: #EEEDFE; color: #3C3489; }
+  .tag.gray   { background: #F1EFE8; color: #5F5E5A; }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--color-text-tertiary);
+    transition: transform 0.2s;
+  }
+  .card.open .chevron { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+  }
+  .card.open .card-body { display: block; }
+
+  .section { margin-top: 12px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .section-text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+  }
+
+  .atrocity-box {
+    background: #FCEBEB;
+    border: 0.5px solid #F7C1C1;
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .atrocity-box .section-label { color: #A32D2D; }
+  .atrocity-box .section-text  { color: #791F1F; }
+
+  .pending-box {
+    background: #FAEEDA;
+    border: 0.5px solid #FAC775;
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .pending-box .section-label { color: #854F0B; }
+  .pending-box .section-text  { color: #633806; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2rem;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+</style>
+
+<div class="container">
+  <h2 style="font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;">Quand les gauchistes soutiennent les islamistes, ça tourne mal</h2>
+  <p class="subtitle">Frise chronologique des alliances trahies — cliquer sur chaque cas pour afficher le détail des sévices.</p>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#E24B4A"></div>Répression consommée</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div>Épuration partielle</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div>Marginalisation avancée</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div>En cours / incertain</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#888780"></div>Processus en suspens</div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<script>
+const events = [
+  {
+    date: "1979–1988",
+    color: "red",
+    tag: "Iran",
+    title: "Révolution islamique — liquidation de la gauche",
+    desc: "Khomeini retourne ses alliés contre eux-mêmes",
+    alliance: "Les communistes du Toudeh, les Fedayin marxistes-léninistes et les Moudjahidine du peuple (MEK) forment avec les islamistes la coalition qui renverse le Shah. Certains saluent la révolution comme anti-impérialiste. Des intellectuels de gauche occidentaux, dont Michel Foucault, l'encensent.",
+    repression: "Dès 1980, les universités sont «islamisées» : milliers d'enseignants et d'étudiants de gauche chassés. En 1981, après la rupture avec le MEK, les exécutions massives commencent. En 1983, le Toudeh est déclaré illégal ; ses dirigeants arrêtés, torturés, et contraints à des confessions télévisées humiliantes avant d'être exécutés. L'été 1988 constitue le paroxysme : par une fatwa secrète de Khomeini, des commissions de la mort interrogent les prisonniers politiques (majoritairement des militants de gauche déjà condamnés et en cours de peine). Ceux qui refusent d'abjurer l'islam ou de renier leur parti sont pendus. Les corps sont ensevelis dans des fosses communes. Le bilan : entre 4 000 et 30 000 exécutés en quelques mois. Le régime nie encore aujourd'hui l'existence de ces fosses."
+  },
+  {
+    date: "1987–2007",
+    color: "red",
+    tag: "Gaza — Palestine",
+    title: "Hamas évince la gauche palestinienne",
+    desc: "Du soutien tacite d'Israël à l'écrasement du FPLP",
+    alliance: "Le FPLP (marxiste-léniniste) et le FDPLP dominaient la résistance palestinienne dans les années 70–80. Hamas, fondé en 1987, bénéficie d'abord d'une tolérance d'Israël, qui y voit un contrepoids à l'OLP laïque. Des segments de la gauche internationale le perçoivent comme un mouvement de libération anticolonialiste.",
+    repression: "Après la victoire électorale de 2006 et la prise militaire de Gaza en 2007, Hamas liquide physiquement ses rivaux. Des membres du Fatah et de la gauche sont jetés du haut d'immeubles (y compris au cours d'exécutions sommaires filmées), abattus ou jetés en prison. Les syndicats indépendants sont musellés. Les organisations féministes — dont certaines militantes de gauche avaient constitué le noyau — sont dissoutes ou contraintes au silence. Les femmes qui résistaient à l'imposition du voile sont agressées ou arrêtées. Les homosexuels sont chassés vers la Cisjordanie ou Israël sous peine d'exécution. Des journalistes de gauche sont enlevés et torturés."
+  },
+  {
+    date: "1989–1996",
+    color: "coral",
+    tag: "Afghanistan",
+    title: "Moudjahidines / Taliban vs gauche",
+    desc: "L'«anti-impérialisme» face aux talibans",
+    alliance: "Pendant la guerre soviéto-afghane, une partie de la gauche tiers-mondiste voit dans les moudjahidines une résistance légitime à l'impérialisme soviétique. Des ONG progressistes et des militants soutiennent la résistance afghane. Après le retrait soviétique, les talibans émergent de ces réseaux.",
+    repression: "Dès la prise de Kaboul en 1996, les talibans imposent l'un des régimes les plus rétrogrades du monde : interdiction de l'éducation pour les filles, destruction de toute organisation civile progressiste (syndicats, associations féministes). Les militants communistes afghans encore actifs sont traqués. Les femmes instruites — dont certaines avaient été des militantes de gauche sous le régime du PDPA — sont assignées à résidence. Les exécutions publiques au stade de Kaboul (lapidation, pendaison, amputation) ciblent en priorité ceux que les talibans considèrent comme des corrompus par l'Occident ou le communisme."
+  },
+  {
+    date: "1990–1998",
+    color: "coral",
+    tag: "Algérie",
+    title: "GIA et FIS — la guerre aux intellectuels",
+    desc: "La gauche algérienne prise en tenaille",
+    alliance: "Face au régime militaire algérien honni, une fraction de la gauche algérienne et internationale minimise la menace islamiste. Certains intellectuels croient pouvoir dialoguer avec un «islam modéré». La victoire électorale du FIS en 1991 est perçue par certains comme une expression démocratique légitime.",
+    repression: "Pendant la décennie noire (guerre civile 1991–2002), le GIA mène une campagne d'assassinats ciblés contre les intellectuels, journalistes, enseignants et militants de gauche. Plus de 100 intellectuels sont assassinés en quelques années : écrivains, journalistes de presse francophone, femmes refusant le voile. Tahar Djaout, Saïd Mekbel, Abdelkader Alloula — figures progressistes — sont tués. Des villages entiers sont massacrés, souvent en ciblant les familles de fonctionnaires ou d'enseignants perçus comme proches du régime laïque. Des femmes qui refusaient le voile sont égorgées. Des bombes visent les quartiers de gauche à Alger."
+  },
+  {
+    date: "2002–2016",
+    color: "amber",
+    tag: "Turquie",
+    title: "Erdogan utilise la gauche, puis l'écrase",
+    desc: "L'AKP présenté comme démocrate face à l'armée kémaliste",
+    alliance: "Au début des années 2000, Erdogan est perçu par des intellectuels de gauche turcs et occidentaux comme un démocrate libéral face à l'armée kémaliste autoritaire. Des journaux de gauche, des associations kurdes et des minorités religieuses soutiennent l'AKP comme vecteur de démocratisation et d'adhésion à l'UE.",
+    repression: "Dès la consolidation du pouvoir, Erdogan s'attaque à ses anciens alliés. Le HDP (gauche pro-kurde, le parti le plus progressiste de Turquie) voit ses co-présidents Selahattin Demirtaş et Figen Yüksekdağ emprisonnés en 2016. Des milliers de maires HDP sont remplacés par des administrateurs nommés par l'État. Des dizaines de milliers de militants kurdes et de gauche sont arrêtés après le coup d'État manqué de 2016. Des journalistes de gauche et des universitaires sont poursuivis pour terrorisme. La liberté de la presse s'effondre : la Turquie devient l'un des plus grands geôliers de journalistes au monde. Les droits LGBT sont supprimés par décret. Les Pride d'Istanbul sont interdites depuis 2015."
+  },
+  {
+    date: "2006–",
+    color: "amber",
+    tag: "Liban",
+    title: "Hezbollah absorbe et musèle la gauche chiite",
+    desc: "Le Parti communiste libanais marginalisé",
+    alliance: "Dans les années 70–80, le Parti communiste libanais et les organisations nationalistes arabes étaient puissants dans les zones chiites du Sud-Liban. Certains militants de gauche voient dans le Hezbollah, après 1982, une force de résistance anti-israélienne digne de soutien. Des cercles intellectuels progressistes arabes saluent le «parti de Dieu» comme un contre-pouvoir.",
+    repression: "Le Hezbollah impose progressivement son hégémonie dans les zones chiites et marginalise ou absorbe les organisations concurrentes. Le Parti communiste libanais est réduit à une coquille vide dans le sud. Les militants qui résistent à l'influence du Hezbollah font l'objet d'intimidations et de pressions. Les femmes voilées de force dans les bastions du Hezbollah ne peuvent compter sur aucun recours. Des journalistes critiques du parti ont été assassinés (Samir Kassir, qui couvrait aussi le Hezbollah, tué en 2005). La liberté de parole contre le Hezbollah au Liban-Sud est quasi nulle."
+  },
+  {
+    date: "2012–",
+    color: "purple",
+    tag: "Syrie",
+    title: "Instrumentalisation des islamistes anti-Assad",
+    desc: "La gauche syrienne prise en étau entre Assad et le jihadisme",
+    alliance: "Au début de la révolution syrienne (2011), une partie de la gauche internationale soutient le soulèvement populaire. Certains continuent à soutenir les groupes armés rebelles même quand des factions islamistes radicales (Jabhat al-Nusra, ISIS) prennent l'ascendant sur les groupes laïques.",
+    repression: "Les militants de gauche et laïques syriens sont pris en étau. ISIS capture et exécute des militants démocrates et socialistes kurdes (notamment dans les zones autonomes de Rojava attaquées). Jabhat al-Nusra assassine des responsables de groupes rebelles laïques. Des journalistes de gauche et des militants des droits de l'homme sont enlevés par des groupes islamistes. Les femmes dans les zones sous contrôle jihadiste sont soumises à un apartheid de genre brutal. Les populations yézidies et chrétiennes (dont de nombreux militants de gauche historiques) subissent génocide et esclavage sexuel."
+  },
+  {
+    date: "2017–",
+    color: "gray",
+    tag: "France — LFI",
+    title: "La France Insoumise et l'islamisme : le cas en suspens",
+    desc: "Une alliance électorale qui soulève des questions profondes",
+    alliance: "LFI a construit une stratégie électorale de mobilisation des quartiers populaires incluant les électeurs musulmans. Jean-Luc Mélenchon refuse de condamner l'islamisme comme idéologie distincte de l'islam, qualifiant le terme d'«islamophobie». LFI s'oppose systématiquement aux mesures laïques (interdiction de l'abaya, débats sur le voile), et certains de ses élus issus de la mouvance islamiste (comme Cihem Benbrahim, liée aux Frères Musulmans) occupent des postes de responsabilité.",
+    repression: "Le cas français est encore en suspens — il ne s'agit pas d'une répression consommée mais d'un alignement politique problématique. LFI a mis des années avant de condamner clairement le Hamas après le 7 octobre 2023, avec des déclarations initiales ambiguës sur la nature des attaques. Des militants féministes et LGBT de gauche se plaignent d'être marginalisés au sein de LFI quand leurs positions entrent en conflit avec les sensibilités islamistes de certains élus. Caroline De Haas (féministe historique) et d'autres militantes ont publiquement dénoncé une capitulation face à l'islamisme. Le risque à long terme : que LFI normalise politiquement un mouvement dont le programme est l'antithèse de toute émancipation féministe, LGBT et laïque."
+  }
+];
+
+const tl = document.getElementById('timeline');
+
+events.forEach((e, i) => {
+  const div = document.createElement('div');
+  div.className = 'event';
+  div.innerHTML = `
+    <div class="event-date">${e.date}</div>
+    <div class="dot-wrap"><div class="dot ${e.color}"></div></div>
+    <div class="card" id="card-${i}" onclick="toggle(${i})">
+      <div class="card-header">
+        <div class="card-left">
+          <div class="tag ${e.color}">${e.tag}</div>
+          <div class="card-title">${e.title}</div>
+          <div class="card-desc">${e.desc}</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6l4 4 4-4"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-label">Alliance initiale</div>
+          <div class="section-text">${e.alliance}</div>
+        </div>
+        ${e.color !== 'gray' ? `
+        <div class="atrocity-box">
+          <div class="section-label">Sévices et répression</div>
+          <div class="section-text">${e.repression}</div>
+        </div>` : `
+        <div class="pending-box">
+          <div class="section-label">Situation actuelle</div>
+          <div class="section-text">${e.repression}</div>
+        </div>`}
+      </div>
+    </div>`;
+  tl.appendChild(div);
+});
+
+function toggle(i) {
+  const card = document.getElementById('card-' + i);
+  card.classList.toggle('open');
+}
+</script>
